@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        /* STEP 1: Navigation Bar with Flexbox */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #333;
+            color: white;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #555;
+        }
+
+        /* STEP 2: Card Row with Flexbox */
+        .cards-section {
+            padding: 2rem;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #dcb107, #ea0f2c);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .card button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* STEP 3: Grid Layout Structure */
+        .grid-layout {
+            display: grid;
+            grid-template-areas: 
+                "sidebar main-content"
+                "sidebar main-content";
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 1rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 500px;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            background: #2c3e50;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .main-content {
+            grid-area: main-content;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* STEP 4: Image Gallery Grid */
+        .gallery-section {
+            padding: 2rem;
+            background: #ecf0f1;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #dcb107,#ea0f2c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        /* STEP 5: Portfolio Section combining Flexbox & Grid */
+        .portfolio-section {
+            padding: 2rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-areas: "projects info";
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .projects-area {
+            grid-area: projects;
+        }
+
+        .project-card {
+            display: flex;
+            background: white;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .project-image {
+            width: 150px;
+            height: 185px;
+            background: linear-gradient(45deg, #dcb107, #ea0f2c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .project-content p {
+            color: #666;
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .project-button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+
+        .info-sidebar {
+            grid-area: info;
+            background: #34495e;
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container, .gallery, .portfolio-grid, .grid-layout {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+            
+            .grid-layout {
+                grid-template-areas: 
+                    "sidebar"
+                    "main-content";
+            }
+            
+            .portfolio-grid {
+                grid-template-areas: 
+                    "projects"
+                    "info";
+            }
+
+            .project-card {
+                flex-direction: column;
+            }
+
+            .project-image {
+                width: 100%;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- STEP 1: Navigation Bar -->
+    <header>
+        <div class="logo">MyPortfolio</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- STEP 2: Card Row Section -->
+    <section class="cards-section" id="home">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Featured Services</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-image">🎨</div>
+                <h3>Design</h3>
+                <p>Creative design solutions for your brand and digital presence.</p>
+                <button>Learn More</button>
+            </div>
+            <div class="card">
+                <div class="card-image">💻</div>
+                <h3>Development</h3>
+                <p>Modern web development using latest technologies and frameworks.</p>
+                <button>View Projects</button>
+            </div>
+            <div class="card">
+                <div class="card-image">📱</div>
+                <h3>Mobile Apps</h3>
+                <p>Cross-platform mobile applications for iOS and Android devices.</p>
+                <button>Get Started</button>
+            </div>
+        </div>
+    </section>
+    <!-- STEP 3: Grid Layout -->
+    <section class="grid-layout" id="about">
+        <aside class="sidebar">
+            <h3><p>About Me</p></h3>
+            <p>Video editor with a passion for creating engaging and dynamic visual stories</p>
+            <ul style="margin-top: 1rem;">
+                <li><p>3+ years experience</p></li>
+                <li>Expert in web editing</li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <h2>Welcome to My Portfolio</h2>
+            <p>I specialize in video editing and creative montage. My skills include cutting, transitions, effects, and storytelling through visuals
+            I publish my works on TikTok, where I share engaging edits and showcase my passion for bringing ideas to life through video</p>
+
+    </section>
+    <!-- STEP 4: Image Gallery -->
+    <section class="gallery-section">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Project Gallery</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <div class="gallery-image">Project 1</div>
+                <div class="gallery-overlay">
+                    <h4>Website Creater</h4>
+                    <p>Visual Studio Code</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image">Project 2</div>
+                <div class="gallery-overlay">
+                    <h4>Mobile App</h4>
+                    <p>Native Programming</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- STEP 5: Portfolio Section (Combining Flexbox & Grid) -->
+    <section class="portfolio-section" id="portfolio">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Latest Projects</h2>
+        <div class="portfolio-grid">
+            <div class="projects-area">
+                <div class="project-card">
+                    <div class="project-image">Web</div>
+                    <div class="project-content">
+                        <h3>WEB DEVELOPER</h3>
+                        <p>Video editing solutions with creative montage, dynamic effects, and storytelling for any platform</p>
+                        <button class="project-button">View Details</button>
+                    </div>
+                </div>
+                <div class="project-card">
+                </div>
+            </div>
+            <aside class="info-sidebar">
+                <h3>Skills</h3>
+                <ul style="margin: 1rem 0;">
+                    <li>Web Designer</li>
+                    <li>Editor</li>
+                    <li>Singer</li>
+                </ul>
+                <h4>Contact Info</h4>
+                <p>Email: bibifati@example.com</p>
+                <p>Phone: 8777-777-77-78</p>
+            </aside>
+        </div>
+    </section>
+    <footer id="contact">
+        <p>&copy; 2025 MyPortfolio</p>
+    </footer>
+</body>
+</html>
